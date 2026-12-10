@@ -172,7 +172,11 @@ check_sites <- function(field, sites) {
     return(list(checks = c(sites_tab_present = FALSE),
                 note = "No Sites tab — the gazetteer is not set up yet."))
 
-  code <- trimws(as.character(field$locationID %||% rep(NA_character_, nrow(field))))
+  # Not %||% here: that operator is for single Config values and tests
+  # is.na() on its argument, which fails on a whole column. All we need
+  # is "use an empty column if the column is absent".
+  code <- if (is.null(field$locationID)) rep("", nrow(field)) else
+          trimws(as.character(field$locationID))
   code[is.na(code)] <- ""
   known <- trimws(as.character(sites$locationID))
 
@@ -184,13 +188,27 @@ check_sites <- function(field, sites) {
   #    expected to cite a site. Derived, so adding a project needs no config.
   gaz_ds  <- unique(trimws(as.character(sites$datasetName)))
   gaz_ds  <- gaz_ds[!is.na(gaz_ds) & gaz_ds != ""]
-  ds      <- trimws(as.character(field$datasetName %||% rep("", nrow(field))))
+  ds      <- if (is.null(field$datasetName)) rep("", nrow(field)) else
+             trimws(as.character(field$datasetName))
   ds[is.na(ds)] <- ""
   needs_site <- ds %in% gaz_ds & code == ""
 
   # 3. filled values must still match their source
   carried <- intersect(names(sites), names(field))
   carried <- setdiff(carried, "locationID")
+  # Two cells differ only if they differ as VALUES, not as text. read_tab()
+  # reads every cell as character, which yields the DISPLAYED string, so one
+  # and the same coordinate can arrive as "51.5097" from Sites and "51.50970"
+  # from Field purely because the two columns carry different number formats.
+  # Numbers are therefore compared as numbers, to about six significant
+  # figures: a display difference passes, a trap moved by a metre does not.
+  same_value <- function(a, b) {
+    na_ <- suppressWarnings(as.numeric(a))
+    nb_ <- suppressWarnings(as.numeric(b))
+    if (!is.na(na_) && !is.na(nb_)) isTRUE(all.equal(na_, nb_, tolerance = 1e-6))
+    else identical(a, b)
+  }
+
   drift   <- list()
   for (i in which(code != "" & code %in% known)) {
     src <- sites[match(code[i], known), , drop = FALSE]
@@ -198,7 +216,7 @@ check_sites <- function(field, sites) {
       a <- trimws(as.character(field[[cl]][i]))
       b <- trimws(as.character(src[[cl]][1]))
       if (is.na(a)) a <- ""; if (is.na(b)) b <- ""
-      if (a != b && b != "")
+      if (b != "" && !same_value(a, b))
         drift[[length(drift) + 1]] <- data.frame(
           catalogNumber = field$catalogNumber[i], locationID = code[i],
           column = cl, in_sheet = a, in_gazetteer = b,

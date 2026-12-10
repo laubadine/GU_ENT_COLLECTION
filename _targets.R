@@ -7,6 +7,13 @@
 library(targets)
 library(qs2)      # needed by targets for format = "qs"
 
+# grid and dplyr are attached here as well as in tar_option_set(packages=).
+# tar_source() evaluates the top-level constants in R/ before any target
+# runs, and those need gpar() (labels.R) and tribble() (taxonomy.R);
+# tar_option_set() comes too late for them.
+library(grid)
+library(dplyr)
+
 tar_option_set(
   packages = c("dplyr", "readr", "stringr", "tidyr", "lubridate",
                "googlesheets4", "grid", "qrcode"),
@@ -65,7 +72,7 @@ list(
 # tar_read(data_check)         # duplicates, dates, coordinates
 # tar_read(province_check)     # stateProvince values that are not landskap
 # tar_read(taxon_check)        # unknown genera, rank mismatches
-# tar_read(site_check)         # siteCodes, and cells edited away from the gazetteer
+# tar_read(site_check)         # locationIDs, and cells edited away from the gazetteer
 # tar_read(specimens)          # the joined table
 # tar_visnetwork()             # the pipeline graph
 #

@@ -64,12 +64,12 @@ export_dwc <- function(specimens, cfg, path = "export/GU_ENT_DarwinCore.csv") {
   have    <- intersect(want, names(dwc))
   missing <- setdiff(want, names(dwc))
   if (length(missing) > 0)
-    message("Colonnes DwC absentes du Sheet, ignorees : ",
+    message("DwC columns not in the Sheet, skipped: ",
             paste(missing, collapse = ", "))
 
   out <- dplyr::select(dwc, dplyr::all_of(have))
   readr::write_csv(out, path, na = "")
-  message(sprintf("Export Darwin Core : %d enregistrements, %d colonnes -> %s",
+  message(sprintf("Darwin Core export: %d records, %d columns -> %s",
                   nrow(out), ncol(out), path))
   path
 }

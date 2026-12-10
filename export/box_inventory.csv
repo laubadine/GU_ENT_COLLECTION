@@ -1,0 +1,36 @@
+catalogNumber,storageLocation,scientificName,taxonRank,sex,idStatus,country,stateProvince,locality,eventDate
+0000001,APO_Box_1 – LR appartment – Lilla Regementsvägen 10,Hylaeus,genus,,in progress,Sweden,Halland,"Döingabergsvägen 1, Ugglarp",2026-08-02
+0000002,APO_Box_1 – LR appartment – Lilla Regementsvägen 10,Hylaeus,genus,,unidentified,Sweden,Vastergotland,Arlidsvägen 31,2026-07-05
+0000003,APO_Box_1 – LR appartment – Lilla Regementsvägen 10,Melitta haemorrhoidalis,species,male,identified,Sweden,Vastergotland,Arlidsvägen 31,2026-07-05
+0000023,Natrium drying office Blandine,Hymenoptera,,,unidentified,Germany,,,2018-07-14
+0000024,Natrium drying office Blandine,Xylocopa,genus,,in progress,Germany,Sachsen-Anhalt,"Eisleben, urban wasteland, 100 x 50 m plot",2018-06-27
+0000025,Natrium drying office Blandine,Hymenoptera,,,unidentified,Germany,,,2018-06-20
+0000026,Natrium drying office Blandine,Hymenoptera,,,unidentified,Germany,Sachsen-Anhalt,"Helmsdorf, apple orchard, station 1",
+0000027,Natrium drying office Blandine,Apis mellifera,species,,in progress,Germany,Sachsen-Anhalt,"Helmsdorf, apple orchard (station not recorded)",2017-05-03
+0000028,Natrium drying office Blandine,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Plößnitz, oilseed rape field, station 1",2017-05-11
+0000029,Natrium drying office Blandine,Osmia,genus,,unidentified,Germany,Sachsen-Anhalt,"Spören, apple orchard, station 2",2017-05-11
+0000030,Natrium drying office Blandine,Hymenoptera,,,unidentified,Germany,,,2018-07-09
+0000031,Natrium drying office Blandine,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Aseleben, apple orchard, station 3",2017-05-03
+0000032,Natrium drying office Blandine,Lasioglossum,genus,,needs verification,Germany,Sachsen-Anhalt,"Salzigersee, natura 2000, 100 x 50 m plot",2018-06-28
+0000033,Natrium drying office Blandine,Hymenoptera,,,unidentified,Germany,,,2018-07-15
+0000034,Natrium drying office Blandine,Hymenoptera,,,unidentified,Germany,Sachsen-Anhalt,"Eisleben, urban wasteland, 100 x 50 m plot",2018-06-28
+0000004,smallbox_A,Andrena,genus,female,in progress,Germany,Sachsen-Anhalt,"Helmsdorf, oilseed rape field, station 3",2017-05-03
+0000005,smallbox_A,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Helmsdorf, oilseed rape field, station 3",2017-05-03
+0000012,smallbox_A,Lasioglossum,genus,,unidentified,Germany,Sachsen-Anhalt,"Aseleben, apple orchard, station 1",2017-05-03
+0000013,smallbox_A,Lasioglossum,genus,,unidentified,Germany,Sachsen-Anhalt,"Aseleben, apple orchard, station 1",2017-05-03
+0000014,smallbox_A,Lasioglossum,genus,,unidentified,Germany,Sachsen-Anhalt,"Aseleben, apple orchard, station 1",2017-05-03
+0000006,smallbox_B,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Helmsdorf, oilseed rape field (station not recorded)",2017-05-03
+0000007,smallbox_B,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Helmsdorf, oilseed rape field (station not recorded)",2017-05-03
+0000008,smallbox_B,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Helmsdorf, oilseed rape field (station not recorded)",2017-05-03
+0000009,smallbox_B,Andrena fulva,genus,female,needs verification,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 3",2017-05-01
+0000010,smallbox_B,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 3",2017-05-01
+0000011,smallbox_B,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 3",2017-05-01
+0000015,smallbox_C,Lasioglossum,genus,,unidentified,Germany,Sachsen-Anhalt,"Spören, apple orchard, station 2",2017-05-11
+0000016,smallbox_C,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Helmsdorf, oilseed rape field, station 3",2017-05-11
+0000017,smallbox_C,Hymenoptera,,,unidentified,Germany,Sachsen-Anhalt,"Helmsdorf, oilseed rape field, station 1",2017-05-05
+0000018,,Hymenoptera,,,unidentified,Germany,,,2017-05-11
+0000019,,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 1",2017-05-01
+0000020,,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 3",2017-05-01
+0000021,,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 3",2017-05-01
+0000022,,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 3",2017-05-01
+0000035,,Hymenoptera,,,unidentified,Germany,Sachsen-Anhalt,,2017-05-11

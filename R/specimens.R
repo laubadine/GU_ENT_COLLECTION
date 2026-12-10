@@ -9,6 +9,15 @@ build_specimens <- function(field, lab, contrib, cfg) {
   field$catalogNumber <- pad_id(field$catalogNumber)
   lab$catalogNumber   <- pad_id(lab$catalogNumber)
 
+  # Drop the template rows before joining. Both tabs carry pre-filled
+  # empty rows (the ones in Lab say "unidentified"), and pad_id leaves
+  # their catalogNumber NA. left_join matches NA to NA, so without this
+  # every blank Lab row joins every blank Field row and the join fails
+  # on relationship = "one-to-one". A row with no catalogNumber is not
+  # a specimen.
+  field <- field[!is.na(field$catalogNumber), , drop = FALSE]
+  lab   <- lab[  !is.na(lab$catalogNumber),   , drop = FALSE]
+
   # Create order/family empty if the Sheet lacks them: without a family column
   # in lab, the join suffix below never applies and family_entered never exists.
   if (!"order"  %in% names(lab)) lab$order  <- NA_character_
@@ -79,9 +88,11 @@ build_specimens <- function(field, lab, contrib, cfg) {
         TRUE ~ ""
       ),
 
-      # Collection code and ID for labels (from Config sheet)
-      lbl_institution = cfg[["institutionCode"]] %||% "GB",
-      lbl_collection  = cfg[["collectionCode"]]  %||% "APO",
+      # Collection code and ID for labels (from Config sheet).
+      # The fallbacks must match the real codes: a missing Config row
+      # would otherwise print labels silently, with the wrong triplet.
+      lbl_institution = cfg[["institutionCode"]] %||% "GU",
+      lbl_collection  = cfg[["collectionCode"]]  %||% "ENT",
       lbl_id          = catalogNumber
     )
 

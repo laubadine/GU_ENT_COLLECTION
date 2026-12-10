@@ -1,0 +1,101 @@
+catalogNumber,idStatus,taxonRank,order,family,genus,specificEpithet,infraspecificEpithet,scientificNameAuthorship,sex,caste,identifiedBy,dateIdentified,identificationQualifier,identificationReferences,identificationRemarks,associatedMedia
+0000001,in progress,genus,Hymenoptera,Colletidae,Hylaeus,,,,,,Laure Rapp,2026-08-02,,,,FALSE
+0000002,unidentified,genus,Hymenoptera,Colletidae,Hylaeus,,,,,,Laure Rapp,,,,,FALSE
+0000003,identified,species,Hymenoptera,Melittidae,Melitta,haemorrhoidalis,,"(Fabricius, 1775)",male,,Laure Rapp,2026-09-05,,"Key artfakta, ppt EPIC Bee","tongue separated in two but not bifid, 3 subM cell 1>3>2",FALSE
+0000004,in progress,genus,Hymenoptera,Andrenidae,Andrena,,,,female,,,,,,ID genera from label TO CHECK,FALSE
+0000005,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000006,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000007,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000008,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000009,needs verification,genus,Hymenoptera,Andrenidae,Andrena,fulva,,,female,,Laure Rapp,2026-12-03,,Amiet 2010,ID genera from label TO CHECK,FALSE
+0000010,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,"ID genera from label TO CHECK, might be more lasioglossum..",FALSE
+0000011,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000012,unidentified,genus,Hymenoptera,Halictidae,Lasioglossum,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000013,unidentified,genus,Hymenoptera,Halictidae,Lasioglossum,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000014,unidentified,genus,Hymenoptera,Halictidae,Lasioglossum,,,,,,,,,,,FALSE
+0000015,unidentified,genus,Hymenoptera,Halictidae,Lasioglossum,,,,,,,,,,,FALSE
+0000016,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,,FALSE
+0000017,unidentified,,Hymenoptera,,,,,,,,,,,,,FALSE
+0000019,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000020,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000021,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000022,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000027,in progress,species,Hymenoptera,Apidae,Apis,mellifera,,,,,,,,,check sex,FALSE
+0000029,unidentified,genus,Hymenoptera,Megachilidae,Osmia,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000028,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000024,in progress,genus,Hymenoptera,Apidae,Xylocopa,,,,,,,,,,,FALSE
+0000031,unidentified,genus,Hymenoptera,Andrenidae,Andrena,,,,,,,,,,ID genera from label TO CHECK,FALSE
+0000018,unidentified,,Hymenoptera,,,,,,,,,,,,,FALSE
+0000023,unidentified,,Hymenoptera,,,,,,,,,,,,,FALSE
+0000025,unidentified,,Hymenoptera,,,,,,,,,,,,,FALSE
+0000026,unidentified,,Hymenoptera,,,,,,,,,,,,,FALSE
+0000030,unidentified,,Hymenoptera,,,,,,,,,,,,,FALSE
+0000032,needs verification,genus,Hymenoptera,Halictidae,Lasioglossum,,,,,,Wilhelm H. A. Osterman,,,https://doi.org/10.1016/j.baae.2025.02.001,"Taken from the Theodorou et al. 2025 dataset, matched on fieldNumber 7N2X = his ID 7_N2X. He identified it to genus only (Halictidae are not keyed to species in that study). NOT yet verified on the specimen.",FALSE
+0000033,unidentified,,Hymenoptera,,,,,,,,,,,,,FALSE
+0000034,unidentified,,Hymenoptera,,,,,,,,,,,,,FALSE
+0000035,unidentified,,Hymenoptera,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE
+,unidentified,,,,,,,,,,,,,,,FALSE

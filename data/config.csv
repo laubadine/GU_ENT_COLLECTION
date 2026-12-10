@@ -1,0 +1,19 @@
+field,value,notes
+institutionCode,GU,Acronym of the institution: Göteborg Universitet
+collectionCode,ENT,Acronym of this specific collection: ENTOMOLOGY
+basisOfRecord,PreservedSpecimen,Always PreservedSpecimen for pinned bees
+geodeticDatum,EPSG:4326,Coordinate system. WGS84 for phone GPS
+coordinateUncertaintyInMeters,5,Default uncertainty (m) for field GPS
+individualCount,1,Almost always 1 per record
+occurrenceStatus,detected,Always detected for physical specimens
+lifeStage,adult,Almost always adult for pinned bees
+vitality,dead,Almost always dead for pinned specimens
+preparations,pinned,Preservation method
+disposition,inCollection,Current state of specimens
+license,https://creativecommons.org/licenses/by/4.0/,"CC-BY 4.0 recommended for GBIF, not sure it is the case here"
+rightsHolder,Göteborg Universitet,Institution owning the data rights
+nameAccordingTo,Ascher & Pickering 2024. DiscoverLife.,Default taxonomic authority
+idPrefix,,Not used. catalogNumber is a bare 7-digit number; the GU / ENT prefix is reassembled by R from institutionCode and collectionCode (occurrenceID = urn:catalog:GU:ENT:0000043).
+kingdom,Animalia,constant
+phylum,Arthropoda,constant
+class,Insecta,constant
