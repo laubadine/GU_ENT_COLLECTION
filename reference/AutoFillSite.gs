@@ -37,6 +37,12 @@ var LOOKUPS = [
   { tab: 'Datasets', key: 'datasetName' }
 ];
 
+// Columns never carried down, even when both tabs carry the header.
+//   samplingProtocol describes the DATASET, not the specimen. Field keeps the
+//   short value from Lists; the full description stays in Datasets and is
+//   joined at GBIF export time, rather than repeated on every row.
+var SKIP = ['samplingProtocol'];
+
 function onEdit(e) {
   if (!e || !e.range) return;
   var sh = e.range.getSheet();
@@ -92,9 +98,21 @@ function fillRow_(sh, head, row) {
     for (var j = 0; j < sHead.length; j++) {
       if (j === sKey) continue;
       var name = String(sHead[j]).trim();
-      if (!name) continue;
+      if (!name || SKIP.indexOf(name) >= 0) continue;
       var target = head.indexOf(name);
-      if (target >= 0) sh.getRange(row, target + 1).setValue(match[j]);
+      if (target < 0) continue;
+
+      // A column with STRICT data validation refuses a value outside its list
+      // by THROWING, which would abort the rest of the row without a trace.
+      // Each write is therefore isolated and a refusal is reported, so one
+      // narrow column can no longer swallow the columns after it.
+      try {
+        sh.getRange(row, target + 1).setValue(match[j]);
+      } catch (err) {
+        notify_(ss, 'Row ' + row + ': the column "' + name + '" refused the ' +
+                    'value from ' + L.tab + ' (strict validation). Every other ' +
+                    'column was filled; set this one by hand.');
+      }
     }
   }
 }
