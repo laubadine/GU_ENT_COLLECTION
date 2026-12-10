@@ -17,6 +17,7 @@ check_data <- function(field_raw, lab_raw, contrib_raw) {
   lat <- suppressWarnings(as.numeric(field_raw$decimalLatitude))
   lon <- suppressWarnings(as.numeric(field_raw$decimalLongitude))
   dat <- suppressWarnings(as.Date(field_raw$eventDate))
+  unc <- suppressWarnings(as.numeric(field_raw$coordinateUncertaintyInMeters))
 
   checks <- c(
     no_dupl_field    = !any(duplicated(f_id)),
@@ -31,12 +32,21 @@ check_data <- function(field_raw, lab_raw, contrib_raw) {
     lat_in_range     = all(is.na(lat) | (lat >= -90  & lat <=  90)),
     lon_in_range     = all(is.na(lon) | (lon >= -180 & lon <= 180)),
     # Only one coordinate filled = interrupted data entry
-    coords_paired    = all(is.na(lat) == is.na(lon))
+    coords_paired    = all(is.na(lat) == is.na(lon)),
+    # A coordinate with no uncertainty cannot be used: nothing says whether it
+    # means this tree or this parish, and analyses routinely drop such records.
+    # Deliberately NOT filled from a default anywhere: the right value depends
+    # on how the coordinate was obtained -- 30 m at a trap station, 1500 m from
+    # a village name -- so one default would claim a precision the record does
+    # not have. An empty cell says "unknown"; a wrong 5 says "sure to 5 m".
+    uncertainty_given = all(is.na(lat) | !is.na(unc))
   )
+
+  no_uncertainty <- pad_id(field_raw$catalogNumber)[!is.na(lat) & is.na(unc)]
 
   if (all(checks)) {
     message("Data checks OK: no duplicates, every Lab row has its Field row, ",
-            "dates and coordinates valid.")
+            "dates and coordinates valid, every coordinate has an uncertainty.")
   } else {
     message("Data checks PROBLEM: ", paste(names(checks)[!checks], collapse = ", "))
   }
@@ -50,7 +60,10 @@ check_data <- function(field_raw, lab_raw, contrib_raw) {
     lab_orphans   = setdiff(l_id, f_id),
     bad_dates     = field_raw$eventDate[!is.na(field_raw$eventDate) &
                                         trimws(field_raw$eventDate) != "" & is.na(dat)],
-    missing_coords = sum(is.na(lat) | is.na(lon))
+    missing_coords = sum(is.na(lat) | is.na(lon)),
+    # catalogNumbers with a coordinate but no uncertainty: fill these by hand,
+    # with the value the method actually warrants.
+    no_uncertainty = no_uncertainty
   )
 }
 

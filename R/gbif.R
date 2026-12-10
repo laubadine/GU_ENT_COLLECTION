@@ -21,28 +21,62 @@
 # afterwards and every occurrenceID changes with it, which is the breakage this
 # whole arrangement exists to avoid. Before publication they are free to change
 # (GB/APO -> GU/ENT cost nothing). After it, they are permanent.
-export_dwc <- function(specimens, cfg, path = "export/GU_ENT_DarwinCore.csv") {
+export_dwc <- function(specimens, cfg, datasets = NULL, sites = NULL,
+                       path = "export/GU_ENT_DarwinCore.csv") {
 
   dir.create(dirname(path), showWarnings = FALSE, recursive = TRUE)
 
-  want <- c(
-    "occurrenceID", "catalogNumber", "basisOfRecord",
-    "institutionCode", "collectionCode",
-    "kingdom", "phylum", "class", "order", "family", "tribe",
-    "scientificName", "genus", "specificEpithet", "infraspecificEpithet",
-    "scientificNameAuthorship", "taxonRank",
-    "sex", "lifeStage",
-    "identifiedBy", "identifiedByID", "dateIdentified",
-    "identificationQualifier", "identificationReferences", "identificationRemarks",
-    "recordedBy", "recordedByID", "eventDate", "year", "month", "day",
-    "country", "stateProvince", "county", "locality", "locationRemarks",
-    "decimalLatitude", "decimalLongitude",
-    "coordinateUncertaintyInMeters", "geodeticDatum", "georeferenceProtocol",
-    "samplingProtocol", "habitat", "associatedTaxa", "occurrenceRemarks",
-    "disposition", "preparations", "license"
-  )
+  # Darwin Core is one flat table, but some of its terms describe the PROJECT a
+  # specimen belongs to (its protocol, its effort, who holds the rights) and one
+  # describes its SITE. Those live once in the Datasets and Sites tabs rather
+  # than being retyped on 35 rows, and are joined here, at the only point where
+  # the flat table is actually built.
+  #
+  # FIELD ALWAYS WINS. A cell filled for one specimen is more specific than a
+  # value covering a whole project, so a table value is used only where the
+  # specimen's own cell is empty. Wilhelm's study is the case in point: every
+  # specimen but one came from a pan trap, and that one keeps its own
+  # samplingProtocol instead of inheriting the project's.
 
-  dwc <- specimens |>
+  # Read a column that may not exist, and prefer the first non-empty value.
+  col    <- function(d, nm) if (nm %in% names(d)) as.character(d[[nm]])
+                            else rep(NA_character_, nrow(d))
+  prefer <- function(a, b) ifelse(is.na(a) | trimws(a) == "", b, a)
+
+  # A lookup table must have one row per key. Both tabs carry blank trailing
+  # rows, and a left_join matches NA to NA, so the blanks are dropped first --
+  # otherwise relationship = "many-to-one" fails on them.
+  lookup <- function(tbl, key, cols) {
+    if (is.null(tbl) || nrow(tbl) == 0 || !key %in% names(tbl)) return(NULL)
+    out <- tbl[!is.na(tbl[[key]]) & trimws(as.character(tbl[[key]])) != "",
+               intersect(c(key, cols), names(tbl)), drop = FALSE]
+    if (nrow(out) == 0 || ncol(out) < 2) return(NULL)
+    names(out)[names(out) != key] <- paste0(names(out)[names(out) != key], "..t")
+    out
+  }
+
+  dwc <- specimens
+
+  ds <- lookup(datasets, "datasetName",
+               c("samplingProtocol", "samplingEffort", "associatedReferences",
+                 "rightsHolder", "license"))
+  if (!is.null(ds) && "datasetName" %in% names(dwc)) {
+    used    <- unique(trimws(dwc$datasetName))
+    used    <- used[!is.na(used) & used != ""]
+    unknown <- setdiff(used, trimws(ds$datasetName))
+    if (length(unknown))
+      message("datasetName absent from the Datasets tab, nothing joined: ",
+              paste(unknown, collapse = ", "))
+    dwc <- dplyr::left_join(dwc, ds, by = "datasetName",
+                            relationship = "many-to-one")
+  }
+
+  st <- lookup(sites, "locationID", c("dynamicProperties", "georeferenceRemarks"))
+  if (!is.null(st) && "locationID" %in% names(dwc))
+    dwc <- dplyr::left_join(dwc, st, by = "locationID",
+                            relationship = "many-to-one")
+
+  dwc <- dwc |>
     dplyr::mutate(
       basisOfRecord   = cfg[["basisOfRecord"]]   %||% "PreservedSpecimen",
       institutionCode = cfg[["institutionCode"]] %||% "GU",
@@ -55,12 +89,52 @@ export_dwc <- function(specimens, cfg, path = "export/GU_ENT_DarwinCore.csv") {
       geodeticDatum   = cfg[["geodeticDatum"]]   %||% "EPSG:4326",
       disposition     = cfg[["disposition"]]     %||% "in collection",
       preparations    = cfg[["preparations"]]    %||% "pinned",
-      license         = cfg[["license"]]         %||%
-                        "https://creativecommons.org/licenses/by/4.0/"
+
+      # Specimen first, project second.
+      samplingProtocol     = prefer(col(dwc, "samplingProtocol"),
+                                    col(dwc, "samplingProtocol..t")),
+      associatedReferences = prefer(col(dwc, "associatedReferences"),
+                                    col(dwc, "associatedReferences..t")),
+      samplingEffort       = prefer(col(dwc, "samplingEffort"),
+                                    col(dwc, "samplingEffort..t")),
+      dynamicProperties    = prefer(col(dwc, "dynamicProperties"),
+                                    col(dwc, "dynamicProperties..t")),
+      georeferenceRemarks  = prefer(col(dwc, "georeferenceRemarks"),
+                                    col(dwc, "georeferenceRemarks..t")),
+
+      # These two go the other way: the dataset is MORE specific than Config,
+      # because the rights over Julia's and Wilhelm's records are theirs, not
+      # the collection's default.
+      rightsHolder = prefer(col(dwc, "rightsHolder..t"),
+                            cfg[["rightsHolder"]] %||% NA_character_),
+      license      = prefer(col(dwc, "license..t"),
+                            cfg[["license"]] %||%
+                            "https://creativecommons.org/licenses/by/4.0/")
     )
 
-  # Keep only the columns that exist: the Sheet schema grows over time and
-  # the export must not break when a term is not there yet.
+  want <- c(
+    "occurrenceID", "catalogNumber", "basisOfRecord",
+    "institutionCode", "collectionCode", "datasetName",
+    "kingdom", "phylum", "class", "order", "family", "tribe",
+    "scientificName", "genus", "specificEpithet", "infraspecificEpithet",
+    "scientificNameAuthorship", "taxonRank",
+    "sex",
+    "identifiedBy", "identifiedByID", "dateIdentified",
+    "identificationQualifier", "identificationReferences", "identificationRemarks",
+    "recordedBy", "recordedByID", "eventDate", "year", "month", "day",
+    "fieldNumber", "locationID",
+    "country", "stateProvince", "county", "municipality", "locality",
+    "locationRemarks",
+    "decimalLatitude", "decimalLongitude",
+    "coordinateUncertaintyInMeters", "geodeticDatum", "georeferenceProtocol",
+    "georeferenceRemarks",
+    "samplingProtocol", "samplingEffort", "habitat", "dynamicProperties",
+    "associatedTaxa", "associatedReferences", "occurrenceRemarks",
+    "disposition", "preparations", "rightsHolder", "license"
+  )
+
+  # Keep only the columns that exist: the Sheet schema grows over time and the
+  # export must not break when a term is not there yet.
   have    <- intersect(want, names(dwc))
   missing <- setdiff(want, names(dwc))
   if (length(missing) > 0)

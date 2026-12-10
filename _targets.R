@@ -35,6 +35,7 @@ list(
   tar_target(contrib_raw, read_tab(sheet_url, "Contributors"), cue = tar_cue(mode = "always")),
   tar_target(config_raw,  read_tab(sheet_url, "Config"),       cue = tar_cue(mode = "always")),
   tar_target(sites_raw,   read_tab(sheet_url, "Sites"),        cue = tar_cue(mode = "always")),
+  tar_target(datasets_raw, read_tab(sheet_url, "Datasets"),   cue = tar_cue(mode = "always")),
 
   tar_target(cfg, as_config(config_raw)),
 
@@ -46,6 +47,7 @@ list(
   tar_target(contrib_csv, write_backup(contrib_raw, "data/contributors.csv"), format = "file"),
   tar_target(config_csv,  write_backup(config_raw,  "data/config.csv"),       format = "file"),
   tar_target(sites_csv,   write_backup(sites_raw,   "data/sites.csv"),        format = "file"),
+  tar_target(datasets_csv, write_backup(datasets_raw, "data/datasets.csv"),   format = "file"),
 
   # Build ------------------------------------------------------------------
   tar_target(specimens, build_specimens(field_raw, lab_raw, contrib_raw, cfg)),
@@ -59,7 +61,11 @@ list(
   tar_target(site_check,     check_sites(field_raw, sites_raw)),
 
   # Export -----------------------------------------------------------------
-  tar_target(dwc_csv, export_dwc(specimens, cfg, "export/GU_ENT_DarwinCore.csv"),
+  # datasets_raw and sites_raw carry the project-level and site-level terms
+  # (protocol, effort, rightsHolder, license, dynamicProperties). They are
+  # joined inside export_dwc, so they are stored once instead of on every row.
+  tar_target(dwc_csv, export_dwc(specimens, cfg, datasets_raw, sites_raw,
+                                 "export/GU_ENT_DarwinCore.csv"),
              format = "file"),
 
   # What is in which box. The drawer card carries the QR (always current);
