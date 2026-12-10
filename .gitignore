@@ -1,0 +1,56 @@
+# ============================================================
+#  GU_ENT_COLLECTION — ce que Git ignore
+# ============================================================
+# NOTE : contrairement au projet STA220, data/ EST versionne ici.
+# C'est le point : data/*.csv est la sauvegarde du Google Sheet,
+# et Git en est l'archive. Ne pas ignorer ce dossier.
+
+# ── Secrets — NE JAMAIS pousser (le depot est PUBLIC) ────────
+scripts/sheet_config.R
+.httr-oauth
+.secrets/
+gargle-oauth*
+*oauth*.rds
+
+# ── renv : on versionne renv.lock et activate.R, pas la lib ──
+renv/library/
+renv/local/
+renv/cellar/
+renv/staging/
+renv/sandbox/
+renv/python/
+
+# ── targets : le cache local, pas les resultats ──────────────
+_targets/
+
+# ── Sorties regenerables ─────────────────────────────────────
+output/
+
+# ── PDF : litterature tierce sous droits d'auteur ────────────
+# (cles d'identification, checklists publiees). Pour versionner
+# un PDF que tu as produit toi-meme :  git add -f fichier.pdf
+*.pdf
+
+# ── Temporaires R / Windows / Excel ──────────────────────────
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+~$*.xlsx
+Thumbs.db
+desktop.ini
+
+# ── Third-party raw data — NOT ours to republish ─────────────
+# The repository is PUBLIC. Julia Osterman and Wilhelm Osterman
+# gave us these files so the collection could hold their
+# specimens. That is permission to curate, not permission to
+# republish their unpublished data to the world.
+#
+# Both files stay in the private Google Sheet and on disk; the
+# pipeline reads them from there. Our own occurrence records,
+# coordinates included, are versioned normally in data/.
+#
+# Do NOT git add -f these without written consent from both.
+# See README, "Before publishing to GBIF".
+reference/*.xlsx
+reference/sites_gazetteer.csv
