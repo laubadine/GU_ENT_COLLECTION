@@ -417,6 +417,13 @@ contract, which is why the question is worth asking explicitly.
   publication onward, because `occurrenceID` is derived from them
 - An endorsed publisher arranged — in Sweden, GBIF-Sweden or the university.
   This takes time and is worth starting early, before the data is ready.
+- Source note for the German municipalities. `municipality` in the Sites tab
+  (and in the Field rows that point to a site) was derived from the
+  coordinates, by point-in-polygon against the official municipality
+  boundaries: BKG VG250, as of 2021-01-01, read from the npm package
+  `german-administrative-areas`. Its licence, dl-de/by-2-0, requires the
+  source note **© GeoBasis-DE / BKG (2021)**. Put it in the GBIF dataset
+  metadata (EML), next to the data licence.
 
 ---
 
@@ -424,6 +431,9 @@ contract, which is why the question is worth asking explicitly.
 
 Occurrence data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Please cite the collection when reusing records.
+
+German municipality names derived from © GeoBasis-DE / BKG (2021), VG250,
+[dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0).
 
 ---
 
