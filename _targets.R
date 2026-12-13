@@ -1,6 +1,6 @@
 # ============================================================
 #  GU_ENT_COLLECTION — pipeline
-#  Goteborgs Universitet, entomological collection
+#  University of Gothenburg, entomological collection
 #
 #  tar_make()  builds everything. See the bottom of this file.
 # ============================================================
@@ -59,6 +59,8 @@ list(
   tar_target(province_check, check_province(specimens)),
   tar_target(taxon_check,    check_taxonomy(specimens)),
   tar_target(site_check,     check_sites(field_raw, sites_raw)),
+  tar_target(label_check,    check_labels(specimens)),
+  tar_target(geography_check, check_geography(specimens)),
 
   # Export -----------------------------------------------------------------
   # datasets_raw and sites_raw carry the project-level and site-level terms
@@ -79,6 +81,8 @@ list(
 # tar_read(province_check)     # stateProvince values that are not landskap
 # tar_read(taxon_check)        # unknown genera, rank mismatches
 # tar_read(site_check)         # locationIDs, and cells edited away from the gazetteer
+# tar_read(label_check)        # label lines that will print truncated
+# tar_read(geography_check)    # stateProvince/county vs the coordinates
 # tar_read(specimens)          # the joined table
 # tar_visnetwork()             # the pipeline graph
 #

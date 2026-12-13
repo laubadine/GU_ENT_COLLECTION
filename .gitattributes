@@ -1,0 +1,11 @@
+# Keep line endings out of the diffs. Windows checks out CRLF, the repo
+# stores LF, so "warning: LF will be replaced by CRLF" stops appearing and
+# a file does not look changed just because it was opened on another OS.
+* text=auto eol=lf
+
+# Binary: never touch these, and never try to merge them.
+*.xlsx binary
+*.png  binary
+*.pdf  binary
+*.qs   binary
+*.rds  binary

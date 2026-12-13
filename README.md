@@ -1,6 +1,6 @@
 # GU Entomological Collection
 
-**Teaching and research insect collection — Göteborgs Universitet & Västsvenska Entomologklubben (VEK)**
+**Teaching and research insect collection — University of Gothenburg & Västsvenska Entomologklubben (VEK)**
 
 Darwin Core compliant, built for publication to GBIF. Specimen data is entered
 collaboratively in a Google Sheet, versioned here as CSV, and turned into
@@ -18,7 +18,7 @@ print-ready pinning labels by a reproducible `targets` pipeline.
 
 | | |
 |---|---|
-| **Institution** | Göteborgs Universitet — `institutionCode` = `GU` |
+| **Institution** | University of Gothenburg — `institutionCode` = `GU` |
 | **Collection** | Entomology — `collectionCode` = `ENT` |
 | **Catalogue number** | seven digits, `0000001` upward |
 | **Scope** | insects; the bee fauna (Apiformes) is the part currently worked on |
@@ -221,15 +221,23 @@ which needs them.
 
 ## Geography: landskap, not län
 
-**Swedish `stateProvince` holds the historical province (landskap), not the
-modern county (län).** This follows SEF and Artportalen, and it is the single
-easiest field to get wrong.
+**Rule: `stateProvince` = landskap (historical province), `county` = län
+(modern county).** Source: the Swedish Species Observation System data model
+(`biodiversitydata-se/SOS`, `Docs/Observation.md`), which maps province to
+`dwc:stateProvince` and county to `dwc:county` — the mapping behind
+Artportalen, Sweden's largest GBIF dataset.
 
-The two are not interchangeable. *Västra Götaland* is a län covering **three**
-landskap — Västergötland, Bohuslän and Dalsland — so it cannot be reduced to
-one code. Göteborg itself straddles a provincial boundary: the Göta älv divides
-Västergötland from Bohuslän, so Hisingen is Bohuslän while the city centre is
-Västergötland.
+Neither interchangeable nor convertible: *Västra Götaland* (län) spans
+**three** landskap — Västergötland, Bohuslän, Dalsland. Only the coordinates
+give either one. `LAN_SPANNING` in `R/geography.R` lists such län, to
+*reject* one typed into `stateProvince` — not to translate it.
+
+> **Göteborg.** Boundary runs through the city: the Göta älv divides
+> Västergötland from Bohuslän — Hisingen is Bohuslän, the centre and
+> Slottsskogen Västergötland. Per site, not per city.
+
+> **On the label: landskap code only.** The län is data, not label — two
+> non-nesting geographies would state the same place twice.
 
 `check_province` fails the pipeline check if `stateProvince` is not a
 recognised landskap or Bundesland, and `print_labels.R` refuses to print.
@@ -263,12 +271,10 @@ standard for Swedish landskap. German states use ISO 3166-2:DE without the
 
 ## Reusing this for another collection
 
-The repository is built to be forked. Nothing in the code names this
-collection: the institution and collection codes, the geography defaults and
-the Sheet structure all come from settings, not from hard-coded values.
+Built to be forked: no collection name is hard-coded. Institution, codes,
+geography defaults and Sheet structure all come from settings.
 
-**1. Take a copy.** Download the repository as a ZIP rather than forking, so
-the new collection starts with a clean history of its own:
+**1. Copy, without the history.**
 
 ```bash
 git clone --depth 1 https://github.com/laubadine/GU_ENT_COLLECTION.git new-collection
@@ -277,29 +283,20 @@ rm -rf .git data export output
 git init && git branch -M main
 ```
 
-**2. Make the Google Sheet.** Open `scripts/setup/create_sheet.R`, edit the
-`PROJECT SETTINGS` block at the top, and run it once:
+**2. Make the Sheet.** Edit the `PROJECT SETTINGS` block at the top of
+`scripts/setup/create_sheet.R` — every setting documents itself there — and
+run it once. It builds the eight tabs (Field, Lab, Sites, Datasets,
+Contributors, Config, MetaData, Lists) with their dropdowns, date guards and
+column descriptions, and saves the Sheet URL itself.
 
-```r
-SHEET_NAME           <- "My Collection"
-CFG_INSTITUTION_CODE <- "XX"          # your institution code
-CFG_COLLECTION_CODE  <- "YYY"         # your collection code
-PREFILL_COUNTRY      <- "Sweden"      # "" to pre-fill nothing
-PREFILL_REGION       <- "Halland"     # a landskap, not a län
-```
-
-It builds the six tabs — Field, Lab, Contributors, Config, Field_Guide,
-Controlled_Vocabs — with the dropdowns, validation and column descriptions
-already in place. Then `init_sheet_config("the-new-url")`.
-
-**3. Adjust what is specific to bees.** Two files, and nothing else:
+**3. Adjust what is specific to bees.** Two files:
 
 | File | What to change |
 |---|---|
-| `R/taxonomy.R` | `GENUS_TAXONOMY` maps genus → family + tribe. It currently holds the 34 Swedish bee genera. Add or replace rows for the group being collected. A genus that is not in the table simply leaves `family` to be filled by hand in the Sheet — it does not break anything. |
-| `R/geography.R` | `SEF_COUNTRY` and `SEF_PROVINCE` hold the label codes. Add the countries and provinces you collect in. Outside Sweden and Germany, set `USE_SEF_CODES <- FALSE` in `R/labels.R` to print full names instead. |
+| `R/taxonomy.R` | `GENUS_TAXONOMY` maps genus to family and tribe, currently the 34 Swedish bee genera. A genus missing from it leaves `family` to fill by hand; nothing breaks. |
+| `R/geography.R` | `SEF_COUNTRY` and `SEF_PROVINCE` hold the label codes. Outside Sweden and Germany, set `USE_SEF_CODES <- FALSE` in `R/labels.R` to print full names. |
 
-**4. Run it.**
+**4. Run.**
 
 ```r
 renv::restore()
@@ -401,7 +398,7 @@ agreement is likely, but it has to be asked for rather than assumed.
 |---|---|
 | **Still to confirm** | who holds rights over the occurrence data — the collector or Martin-Luther-Universität Halle-Wittenberg |
 | **Still to confirm** | that CC BY 4.0 publication through GBIF, attributed to each paper, is acceptable |
-| **Recorded as** | `rightsHolder` in the Datasets tab, currently a placeholder |
+| **Recorded as** | `rightsHolder` in the Datasets tab, one row per project: each collector holds their own records, Config holds our default. Recorded, not consented. |
 
 Wilhelm's material is Master's work, Julia's is PhD work. For student research
 the rights may sit with the author or the institution depending on the
@@ -409,8 +406,11 @@ contract, which is why the question is worth asking explicitly.
 
 ### The rest
 
-- Determinations verified, not left as student identifications — see
-  `identificationVerificationStatus`
+- Determinations verified, not left as student identifications — carried in
+  `idStatus` in the Lab tab. An imported identification is `needs
+  verification`, never `identified`: it is their determination, not ours.
+  (Darwin Core calls this `identificationVerificationStatus`; the Sheet has
+  no such column.)
 - `tar_read(site_check)`, `tar_read(taxon_check)` and `tar_read(data_check)`
   all passing
 - `institutionCode`, `collectionCode` and `ID_WIDTH` frozen from the first

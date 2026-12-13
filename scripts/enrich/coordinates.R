@@ -11,19 +11,16 @@
 #  Usage:  PREVIEW <- TRUE, read the table, then PREVIEW <- FALSE and rerun.
 # ============================================================
 
-library(targets)
-tar_source()          # loads R/
-
-need <- c("googlesheets4", "tidygeocoder", "dplyr", "stringr", "purrr")
-miss <- need[!need %in% rownames(installed.packages())]
-if (length(miss) > 0) install.packages(miss)
-invisible(lapply(setdiff(need, "remotes"), library, character.only = TRUE))
-
-sheet_url <- get_sheet_url()
-if (is.na(sheet_url))
-  stop("This script writes to the Google Sheet. ",
-       "Run init_sheet_config(\"your-url\") first.")
-gs4_auth(email = TRUE)
+# start_script() lives in R/sheet.R and does the rest, IN THIS ORDER:
+# checks the packages (it never installs -- the project is under renv and
+# installing on the fly drifts from renv.lock), attaches them, loads the rest
+# of R/, then authenticates and returns the Sheet URL. Do NOT call
+# tar_source() before it: see the comment inside start_script().
+if (!file.exists("R/sheet.R"))
+  stop("Run this from the root of GU_ENT_COLLECTION.", call. = FALSE)
+source("R/sheet.R")
+sheet_url <- start_script(c("googlesheets4", "tidygeocoder", "dplyr",
+                            "stringr", "purrr"))
 
 # ── 1. Settings ───────────────────────────────────────────────────────────────
 PREVIEW <- TRUE   # TRUE = show what would change; FALSE = write it

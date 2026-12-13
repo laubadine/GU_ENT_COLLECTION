@@ -1,18 +1,18 @@
 # ============================================================
-#  GU_ENT_COLLECTION — ce que Git ignore
+#  GU_ENT_COLLECTION — what Git ignores
 # ============================================================
-# NOTE : contrairement au projet STA220, data/ EST versionne ici.
-# C'est le point : data/*.csv est la sauvegarde du Google Sheet,
-# et Git en est l'archive. Ne pas ignorer ce dossier.
+# NOTE: unlike the STA220 project, data/ IS versioned here.
+# That is the point: data/*.csv is the backup of the Google Sheet,
+# and Git is its archive. Do not ignore that folder.
 
-# ── Secrets — NE JAMAIS pousser (le depot est PUBLIC) ────────
+# ── Secrets — NEVER push these (the repository is PUBLIC) ────
 scripts/sheet_config.R
 .httr-oauth
 .secrets/
 gargle-oauth*
 *oauth*.rds
 
-# ── renv : on versionne renv.lock et activate.R, pas la lib ──
+# ── renv: renv.lock and activate.R are versioned, not the library ──
 renv/library/
 renv/local/
 renv/cellar/
@@ -20,18 +20,18 @@ renv/staging/
 renv/sandbox/
 renv/python/
 
-# ── targets : le cache local, pas les resultats ──────────────
+# ── targets: the local cache, not the results ────────────────
 _targets/
 
-# ── Sorties regenerables ─────────────────────────────────────
+# ── Regenerable output ───────────────────────────────────────
 output/
 
-# ── PDF : litterature tierce sous droits d'auteur ────────────
-# (cles d'identification, checklists publiees). Pour versionner
-# un PDF que tu as produit toi-meme :  git add -f fichier.pdf
+# ── PDF: third-party literature under copyright ──────────────
+# (identification keys, published checklists). To version a PDF
+# you produced yourself:  git add -f file.pdf
 *.pdf
 
-# ── Temporaires R / Windows / Excel ──────────────────────────
+# ── R / Windows / Excel temporaries ──────────────────────────
 .Rhistory
 .RData
 .Rproj.user/

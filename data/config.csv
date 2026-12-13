@@ -1,12 +1,12 @@
 field,value,notes
-institutionCode,GU,Acronym of the institution: Göteborg Universitet
+institutionCode,GU,Acronym of the institution: University of Gothenburg
 collectionCode,ENT,Acronym of this specific collection: ENTOMOLOGY
 basisOfRecord,PreservedSpecimen,"Always PreservedSpecimen: this collection holds pinned material, not observations"
 geodeticDatum,EPSG:4326,Coordinate system. WGS84 for phone GPS
 preparations,pinned,Preservation method
 disposition,in collection,Current state of specimens
 license,https://creativecommons.org/licenses/by/4.0/,"Collection default, used where the Datasets tab gives none. For Julia's and Wilhelm's records the licence is theirs to grant - see README, ""Before publishing to GBIF"""
-rightsHolder,Göteborg Universitet,Default for our own material. The Datasets tab overrides it per project: each collector holds the rights over their own records
+rightsHolder,University of Gothenburg,Default for our own material. The Datasets tab overrides it per project: each collector holds the rights over their own records
 kingdom,Animalia,constant
 phylum,Arthropoda,constant
 class,Insecta,constant

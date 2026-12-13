@@ -14,20 +14,15 @@
 
 PREVIEW <- TRUE
 
-library(googlesheets4)
-library(dplyr)
-
-tar_source_or_stop <- function() {
-  if (file.exists("R/sheet.R")) { targets::tar_source(); return(invisible(TRUE)) }
-  stop("Run this script from the root of GU_ENT_COLLECTION.")
-}
-tar_source_or_stop()
-
-url <- get_sheet_url()
-if (is.na(url))
-  stop("No scripts/sheet_config.R. Run init_sheet_config(\"your-url\") first.")
-
-gs4_auth(email = TRUE)
+# start_script() lives in R/sheet.R and does the rest, IN THIS ORDER:
+# checks the packages (it never installs -- the project is under renv and
+# installing on the fly drifts from renv.lock), attaches them, loads the rest
+# of R/, then authenticates and returns the Sheet URL. Do NOT call
+# tar_source() before it: see the comment inside start_script().
+if (!file.exists("R/sheet.R"))
+  stop("Run this from the root of GU_ENT_COLLECTION.", call. = FALSE)
+source("R/sheet.R")
+url <- start_script(c("googlesheets4", "dplyr"))
 
 # ── 1. Columns to add to the Lab tab ─────────────────────────────────────────
 NEW_LAB_COLS <- c("order", "family", "taxonRank")
@@ -47,7 +42,7 @@ message("  to add:        ",
 # ── 2. Rows to add to the Config tab ─────────────────────────────────────────
 NEW_CFG <- tibble::tribble(
   ~field,            ~value,                      ~notes,
-  "institutionCode", "GU",                        "Goteborgs Universitet",
+  "institutionCode", "GU",                        "University of Gothenburg",
   "collectionCode",  "ENT",                       "Entomological collection",
   "kingdom",         "Animalia",                  "Constante, appliquee a l'export",
   "phylum",          "Arthropoda",                "Constante, appliquee a l'export",

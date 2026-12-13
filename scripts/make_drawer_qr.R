@@ -41,7 +41,7 @@ BOXES <- NULL
 ALSO_INVENTORY <- FALSE
 
 TITLE    <- "GU Entomological Collection"
-SUBTITLE <- "Goteborgs Universitet - VEK"
+SUBTITLE <- "University of Gothenburg - VEK"
 
 # Read standing in front of a cabinet, so keep it short.
 FOOTER <- paste("Scan to open the collection database,",

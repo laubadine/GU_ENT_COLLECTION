@@ -1,6 +1,9 @@
-source("renv/activate.R")
-# renv remplacera ce fichier par sa propre ligne lors de renv::init().
-# Le test file.exists() evite une erreur au demarrage de R tant que renv
-# n'est pas initialise : sans lui, ouvrir le projet avant renv::init()
-# affiche une erreur a chaque lancement.
+# renv will replace this file with its own line when renv::init() runs.
+# The file.exists() test avoids an error at R startup while renv is not
+# initialised yet: without it, opening the project before renv::init()
+# fails on every launch.
+#
+# Only the guarded call is kept. An unguarded source() above it, which
+# renv::init() leaves behind, loads activate.R twice and errors before the
+# test can protect anything.
 if (file.exists("renv/activate.R")) source("renv/activate.R")

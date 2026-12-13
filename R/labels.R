@@ -33,10 +33,10 @@ QR_CONTENT <- "id"
 
 # Physical dimensions, in mm
 LOC_W_MM   <- 16    # locality label
-LOC_H_MM   <- 9     # hauteur commune (donne la hauteur de la bande)
+LOC_H_MM   <- 9     # shared height: it sets the height of the printed strip
 DET_W_MM   <- 16    # determination label
 ID_W_MM    <- 15    # ID label: QR on the left, pin mark kept clear
-GAP_MM     <- 0     # les etiquettes se touchent, traits de coupe a la place
+GAP_MM     <- 0     # labels touch; cut marks stand in for a gap
 ROW_GAP_MM <- 0
 
 
@@ -107,25 +107,73 @@ make_qr_grob <- function(content, side_mm, x0_mm = 0, y0_mm = 0, quiet = FALSE) 
 # ── Label 1: LOCALITY (LOC_W_MM x LOC_H_MM) ──────────────────────────────────
 # Sits ~1 cm below the specimen on the pin. Collection event only, no taxonomy.
 # This is the irreplaceable one: print it only once the data is in.
-make_locality_grob <- function(sp) {
+# How many characters each text line of label 1 may hold.
+LOC_LINE_MAX <- 25
 
-  # Line 1: Country + Province + County (bold, max 25 chars)
+# The text of label 1 BEFORE truncation, with the width each line is allowed.
+# make_locality_grob() draws these; check_labels() measures them. One shared
+# assembly means a change to the layout cannot silently invalidate the check.
+locality_lines <- function(sp) {
+
   # SEF style: short country code (SE) + province code (Vg), then the town.
   # Falls back to full names if USE_SEF_CODES is FALSE or no code is known.
   ctry <- if (USE_SEF_CODES) sef_code(sp$country, SEF_COUNTRY) else sp$country
   prov <- if (USE_SEF_CODES) sef_code(sp$stateProvince, SEF_PROVINCE) else sp$stateProvince
-  # Build only from parts that are actually present, so "NA" never shows up
-  parts1 <- c(ctry, prov, sp$county)
-  parts1 <- parts1[!is.na(parts1) & trimws(parts1) != ""]
-  loc1   <- str_trunc(paste(parts1, collapse = " "), 25, ellipsis = "")
 
-  # Line 2: first 3 words of locality, guarding against NA from word()
-  loc_raw <- if (is.na(sp$locality) || trimws(sp$locality) == "") "" else sp$locality
+  # Sweden and Germany: country, province code, municipality. county is not
+  # printed there: the Swedish lan does not nest under the landskap, and a
+  # Landkreis plus a Gemeinde does not fit ("DE ST Mansfeld-Suedharz
+  # Gerbstedt" is 33 characters).
+  # France follows the French rule instead -- country, departement, commune
+  # (Mouret et al., Osmia vol. 1, p. 12) -- so the departement, held in
+  # county, is printed as its number and the region is not: "FR 26 Upie".
+  is_fr  <- !is.na(sp$country) && trimws(sp$country) == "France"
+  dep    <- if (USE_SEF_CODES) sef_code(sp$county, FR_DEPARTEMENT) else sp$county
+  parts1 <- c(ctry, if (is_fr) dep else prov, sp$municipality)
+  parts1 <- parts1[!is.na(parts1) & trimws(parts1) != ""]
+
+  # Line 2 runs widest to most local (Mouret et al., Osmia vol. 1, p. 12).
+  # A Swedish locality is written in postal order -- street, then place -- so
+  # for Sweden the comma-separated parts are reversed FOR THE LABEL ONLY. The
+  # Sheet keeps the correct address; this is a view of it.
+  loc_raw <- if (is.na(sp$locality) || trimws(sp$locality) == "") "" else
+             trimws(sp$locality)
+  if (loc_raw != "" && !is.na(sp$country) && trimws(sp$country) == "Sweden") {
+    seg <- trimws(strsplit(loc_raw, ",", fixed = TRUE)[[1]])
+    seg <- seg[seg != ""]
+    if (length(seg) > 1) loc_raw <- paste(rev(seg), collapse = ", ")
+  }
+
+  # First 3 words of locality, guarding against NA from word()
   loc2 <- if (loc_raw == "") "" else {
     w <- word(loc_raw, 1, pmin(3, str_count(loc_raw, "\\S+")))
     if (is.na(w)) loc_raw else w
   }
-  loc2 <- str_trunc(loc2, 25, ellipsis = "...")
+  # Cutting at a word can leave the separator that followed it dangling:
+  # "Eisleben, urban wasteland, 100 x 50 m plot" gives "Eisleben, urban
+  # wasteland,". That trailing comma costs a character and reads as an
+  # unfinished sentence. Only comma and semicolon are stripped -- a full stop
+  # can belong to an abbreviation.
+  loc2 <- sub("[[:space:],;]+$", "", loc2)
+
+  list(
+    list(name = "country/province/municipality",
+         text = paste(parts1, collapse = " "), max = LOC_LINE_MAX),
+    list(name = "locality",
+         text = loc2,                          max = LOC_LINE_MAX)
+  )
+}
+
+
+make_locality_grob <- function(sp) {
+
+  # Lines 1 and 2 come from locality_lines(), so the check in R/checks.R
+  # measures exactly what gets printed. Every truncation shows its cut: without
+  # the ellipsis a shortened name reads as a whole one, and
+  # "DE ST Altmarkkreis Sa..." pinned under a specimen is expensive to undo.
+  lines <- locality_lines(sp)
+  loc1  <- str_trunc(lines[[1]]$text, lines[[1]]$max, ellipsis = "...")
+  loc2  <- str_trunc(lines[[2]]$text, lines[[2]]$max, ellipsis = "...")
 
   # Line 3: GPS at 5 decimals. Test for NA only — decimalLatitude may arrive
   # numeric or text depending on how the Sheet column is formatted.
@@ -193,7 +241,9 @@ make_det_grob <- function(sp) {
     if_else(!is.na(sp$scientificNameAuthorship) &
               sp$scientificNameAuthorship != "",
             sp$scientificNameAuthorship, ""),
-    25, ellipsis = "")
+    # Cut authorship must show it: "(Radoszkowski, 18" reads as a typo in the
+    # year rather than as missing text.
+    25, ellipsis = "...")
 
   # Line 4: Determination — initials + year
   det <- str_trunc(
@@ -202,7 +252,7 @@ make_det_grob <- function(sp) {
                    if_else(!is.na(sp$det_year) & sp$det_year != "",
                            paste0(" ", sp$det_year), "")),
             ""),
-    25, ellipsis = "")
+    25, ellipsis = "...")
 
   grobTree(
     rectGrob(gp = gpar(col = "black", fill = NA, lwd = 0.5)),

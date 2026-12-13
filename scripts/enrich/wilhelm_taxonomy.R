@@ -24,16 +24,21 @@ DATASET_NAME  <- "Theodorou et al. 2025 Natura 2000 vs urban wastelands"
 DOI           <- "https://doi.org/10.1016/j.baae.2025.02.001"
 IDENTIFIER    <- "Wilhelm H. A. Osterman"
 
-needed <- c("googlesheets4", "readxl", "dplyr", "stringr", "purrr", "tidyr")
-missing <- needed[!needed %in% rownames(installed.packages())]
-if (length(missing)) install.packages(missing)
-invisible(lapply(needed, library, character.only = TRUE))
-
+# start_script() lives in R/sheet.R and does the rest, IN THIS ORDER:
+# checks the packages (it never installs -- the project is under renv and
+# installing on the fly drifts from renv.lock), attaches them, loads the
+# rest of R/, then authenticates and returns the Sheet URL. Do NOT call
+# tar_source() before it: see the comment inside start_script().
+if (!file.exists("R/sheet.R"))
+  stop("Run this from the root of GU_ENT_COLLECTION.", call. = FALSE)
 source("R/sheet.R")
 
 # ── 1. Read ───────────────────────────────────────────────────────────────────
-sheet_url <- get_sheet_url()
-gs4_auth()
+# Packages, Sheet URL and authentication in one call: see start_script() in
+# R/sheet.R. It CHECKS the packages instead of installing them, because the
+# project is under renv and installing on the fly drifts from renv.lock.
+sheet_url <- start_script(c("googlesheets4", "readxl", "dplyr", "stringr",
+                            "purrr", "tidyr"))
 
 field <- read_sheet(sheet_url, sheet = "Field", col_types = "c") |>
   filter(!is.na(catalogNumber), trimws(catalogNumber) != "")

@@ -34,6 +34,57 @@ init_sheet_config <- function(url = "PASTE_YOUR_SHEET_URL_HERE") {
   message("Created: scripts/sheet_config.R")
 }
 
+# Standard opening for every script in scripts/: check packages, find the
+# Sheet, authenticate. Replaces the same thirty lines in each.
+#
+# Packages are CHECKED, never installed: renv.lock describes this library,
+# and installing on the fly drifts from it. A missing one errors with the
+# renv command to run.
+#
+# Returns the Sheet URL. Load with source("R/sheet.R"); it loads R/ itself --
+# order matters, see below.
+start_script <- function(packages = character(), need_sheet = TRUE,
+                         source_r = TRUE) {
+
+  absent <- packages[!vapply(packages, requireNamespace, logical(1),
+                             quietly = TRUE)]
+  if (length(absent))
+    stop("Missing package(s): ", paste(absent, collapse = ", "), "\n",
+         "  This project is under renv. To match renv.lock:\n",
+         "    renv::restore()\n",
+         "  For a package not in the lock yet:\n",
+         "    renv::install(\"", absent[1], "\") ; renv::snapshot()",
+         call. = FALSE)
+
+  invisible(lapply(packages, library, character.only = TRUE))
+
+  # R/ loads HERE, after the packages. tar_source() EVALUATES the top-level
+  # constants in R/, and two need a package: GENUS_TAXONOMY (taxonomy.R) uses
+  # tribble() from dplyr, the label grobs (labels.R) use gpar() from grid.
+  # Reversed, a script dies on "could not find function tribble".
+  # _targets.R carries the same two library() lines for this reason.
+  if (source_r) {
+    for (p in c("dplyr", "grid"))
+      if (requireNamespace(p, quietly = TRUE))
+        library(p, character.only = TRUE)
+    targets::tar_source()
+  }
+
+  if (!need_sheet) return(invisible(NA_character_))
+
+  url <- get_sheet_url()
+  if (is.na(url))
+    stop("No scripts/sheet_config.R, or no URL in it.\n",
+         "  Create it once with:  init_sheet_config(\"your-sheet-url\")",
+         call. = FALSE)
+
+  # email = TRUE uses the cached token silently, so a script never stalls on
+  # an authentication prompt.
+  googlesheets4::gs4_auth(email = TRUE)
+  url
+}
+
+
 # Fallback CSV for a tab: "Field" -> data/field.csv
 backup_path <- function(tab) file.path("data", paste0(tolower(tab), ".csv"))
 
