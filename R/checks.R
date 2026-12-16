@@ -293,36 +293,35 @@ check_sites <- function(field, sites) {
 # in R/labels.R, so this measures exactly what gets printed.
 check_labels <- function(specimens) {
 
+  # Same layout as the drawing: locality_layout() in R/labels.R.
   rows <- list()
   for (i in seq_len(nrow(specimens))) {
     sp <- specimens[i, ]
-    for (ln in locality_lines(sp)) {
-      txt <- ln$text
-      if (is.na(txt) || nchar(txt) <= ln$max) next
-      rows[[length(rows) + 1]] <- data.frame(
-        catalogNumber = sp$catalogNumber,
-        line          = ln$name,
-        over_by       = nchar(txt) - ln$max,
-        full_text     = txt,
-        printed_as    = stringr::str_trunc(txt, ln$max, ellipsis = "..."),
-        stringsAsFactors = FALSE
-      )
-    }
+    L  <- locality_layout(sp)
+    if (length(L$cut) == 0) next
+    ll <- locality_lines(sp)
+    shown <- c(L$top, L$top_bold2, L$above, L$below)
+    rows[[length(rows) + 1]] <- data.frame(
+      catalogNumber = sp$catalogNumber,
+      line          = paste(L$cut, collapse = " + "),
+      full_text     = paste(ll[[1]]$text, "|", ll[[2]]$text),
+      printed_as    = paste(shown[shown != ""], collapse = " / "),
+      stringsAsFactors = FALSE
+    )
   }
 
   bad <- if (length(rows) > 0) do.call(rbind, rows) else
          data.frame(catalogNumber = character(0), line = character(0),
-                    over_by = integer(0), full_text = character(0),
-                    printed_as = character(0))
+                    full_text = character(0), printed_as = character(0))
 
   checks <- c(all_labels_fit = nrow(bad) == 0)
 
   if (all(checks)) {
-    message("Label checks OK: every line fits in ", LOC_LINE_MAX,
-            " characters, nothing is truncated.")
+    message("Label checks OK: every locality label fits, nothing is cut.")
   } else {
     message("Label checks PROBLEM: ", nrow(bad),
-            " line(s) will print truncated \u2014 tar_read(label_check)$bad")
+            " line(s) will print cut \u2014 shorten them in the Sheet. ",
+            "tar_read(label_check)$bad")
   }
 
   list(checks = checks, bad = bad)

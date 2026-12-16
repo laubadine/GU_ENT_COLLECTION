@@ -81,10 +81,16 @@ build_specimens <- function(field, lab, contrib, cfg) {
       # Extract year from dateIdentified for determination line on label
       det_year = str_extract(as.character(dateIdentified), "^\\d{4}"),
 
-      # Sex abbreviation for label
+      # Sex/caste symbol for the label. Caste wins over sex for social bees:
+      # worker = U+263F (Mercury), queen = female sign, drone = male sign.
+      # Escapes keep this file ASCII.
       sex_label = case_when(
-        tolower(sex) == "female" ~ "F",
-        tolower(sex) == "male"   ~ "M",
+        tolower(caste) == "worker"        ~ "☿",
+        tolower(caste) == "queen"         ~ "♀",
+        tolower(caste) == "drone"         ~ "♂",
+        tolower(sex)   == "female"        ~ "♀",
+        tolower(sex)   == "male"          ~ "♂",
+        tolower(sex)   == "gynandromorph" ~ "⚥",
         TRUE ~ ""
       ),
 

@@ -24,11 +24,26 @@ tar_source()   # charge R/
 
 # ── Settings ─────────────────────────────────────────────────────────────────
 
+# Both are ASKED in the Console when you source this script. The values here
+# are only used when it runs non-interactively (Rscript).
 # Which specimens. "" = all. Otherwise "10-25" or "3, 7, 10-14".
 PRINT_WHICH <- ""
 
 # Which labels, in pin order.
 WHICH_LABELS <- c("locality", "det", "id")
+
+if (interactive()) {
+  PRINT_WHICH <- readline(
+    "Which specimens? e.g. 10-25 or 3, 7, 10-14 (Enter = all): ")
+  ans <- readline(
+    "Which labels? l = locality, d = det, i = id, e.g. ldi or d (Enter = all): ")
+  ans <- tolower(gsub("[^ldiLDI]", "", ans))
+  if (ans != "") {
+    WHICH_LABELS <- c(l = "locality", d = "det", i = "id")[
+      unique(strsplit(ans, "")[[1]])]
+    WHICH_LABELS <- unname(WHICH_LABELS)
+  }
+}
 
 # ── Data ─────────────────────────────────────────────────────────────────────
 

@@ -6,8 +6,8 @@ catalogNumber,storageLocation,scientificName,taxonRank,sex,idStatus,country,stat
 0000026,Box 01 Xylocopa,Xylocopa violacea,species,female,identified,Germany,,,2018-07-15
 0000027,Box 05 - Apis Mellifera,Apis mellifera,species,female,identified,Germany,Sachsen-Anhalt,"Helmsdorf, apple orchard (station not recorded)",2017-05-03
 0000036,Box 05 - Apis Mellifera,Apis mellifera,species,female,identified,France,Auvergne-Rhône-Alpes,1795 Rte de Montoison,2026-06-14
-0000008,Box 06 - Andrena sineraria + or - vaga,Andrena sineraria,species,female,in progress,Germany,Sachsen-Anhalt,"Helmsdorf, oilseed rape field (station not recorded)",2017-05-03
-0000020,Box 06 - Andrena sineraria + or - vaga,Andrena sineraria,species,female,in progress,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 3",2017-05-01
+0000008,Box 06 - Andrena sineraria + or - vaga,Andrena cineraria,species,female,in progress,Germany,Sachsen-Anhalt,"Helmsdorf, oilseed rape field (station not recorded)",2017-05-03
+0000020,Box 06 - Andrena sineraria + or - vaga,Andrena cineraria,species,female,in progress,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 3",2017-05-01
 0000023,Natrium drying office Blandine,Hymenoptera,,,unidentified,Germany,,,2018-07-14
 0000025,Natrium drying office Blandine,Hymenoptera,,,unidentified,Germany,,,2018-06-20
 0000028,Natrium drying office Blandine,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Plößnitz, oilseed rape field, station 1",2017-05-11
@@ -34,4 +34,4 @@ catalogNumber,storageLocation,scientificName,taxonRank,sex,idStatus,country,stat
 0000019,,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 1",2017-05-01
 0000021,,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 3",2017-05-01
 0000022,,Andrena,genus,,unidentified,Germany,Sachsen-Anhalt,"Eisleben Aue, apple orchard, station 3",2017-05-01
-0000035,,Hymenoptera,,,unidentified,Germany,Sachsen-Anhalt,,2017-05-11
+0000035,,Hymenoptera,,,unidentified,Germany,,,2017-05-11
